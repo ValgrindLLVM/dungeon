@@ -21,9 +21,9 @@ I will continue supporting **1.21.11** for a while (see the `legacy-1.21.11` bra
 
 ## AI usage
 
-I use AI to help write some parts of the code (such as records in `(...).backend.device.*`), as well as documentation and translations.
+I use AI to generate the initial Java `record` definitions (but not their methods) from the protocol documentation. All such records are located in `org.ceheki.dungeon.backend.device.*`.
 
-If you find any translation mistakes, please open an issue or submit a pull request.
+AI is also used for documentation and translations. If you find any translation mistakes, please open an issue or submit a pull request.
 
 ## Source code and license
 
@@ -38,5 +38,5 @@ The mod adds the following paths to the Minecraft profiler pie chart (`F3+1`):
 | Profiler path | Description |
 | --- | --- |
 | `root.frame.extract.gui.screen.qrcode` | QR code rendering in the second options tab |
-| `root.tick.gui.dungeon` | Dungeon data updates (see the update interval setting in mod options) |
+| `root.tick.gui.dungeon` | Update (see the update interval setting in mod options) |
 | `root.tick.entities.minecraft:player.travel.dungeon_damage_commit` | Instant updates for damage tracking |
