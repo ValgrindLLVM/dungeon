@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "dungeon",
+  "version": "${version}",
+  "name": "Dungeon",
+  "description": "DG-LAB 4 integration",
+  "authors": [],
+  "contact": {
+    "sources": "https://github.com/ValgrindLLVM/dungeon"
+  },
+  "license": "MIT",
+  "icon": "assets/dungeon/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "org.ceheki.dungeon.client.DungeonClient"
+    ],
+    "main": [
+      "org.ceheki.dungeon.Dungeon"
+    ]
+  },
+  "mixins": [
+    "dungeon.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "minecraft": "${minecraft_version}"
+  }
+}
