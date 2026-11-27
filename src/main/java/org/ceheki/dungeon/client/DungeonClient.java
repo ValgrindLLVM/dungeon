@@ -4,6 +4,7 @@ import java.util.HashSet;
 import java.util.List;
 import net.fabricmc.api.ClientModInitializer;
 import net.minecraft.client.Minecraft;
+import net.minecraft.util.profiling.Profiler;
 import net.minecraft.world.level.Level;
 import org.ceheki.dungeon.backend.DgWebsocket;
 import org.ceheki.dungeon.backend.device.Device;
@@ -55,6 +56,9 @@ public class DungeonClient implements ClientModInitializer {
     private static int _onPeriodTicks = 0;
 
     public static void onPeriod() {
+        var profiler = Profiler.get();
+        profiler.push("dungeon");
+
         var player = Minecraft.getInstance().player;
         if (player == null) return;
 
@@ -62,11 +66,14 @@ public class DungeonClient implements ClientModInitializer {
         int i = _onPeriodTicks % options.other().updateInterval;
         if (i == 0) {
             // get health
+            profiler.push("health");
             double health = player.getHealth();
             if (health < 20.0 && health > 0.0) {
                 wfManager.punish(PunishmentSource.Heartbeat, 1 - health / 20.0);
             }
+            profiler.pop();
             // get dimension
+            profiler.push("dimension");
             var dim = player.level().dimension();
             if (dim == Level.OVERWORLD) {
                 _inWrongDimTicks = 0;
@@ -79,7 +86,9 @@ public class DungeonClient implements ClientModInitializer {
                                 (_inWrongDimTicks * options.other().updateInterval) / max_time,
                                 1.0));
             }
+            profiler.pop();
             // get speed
+            profiler.push("velocity");
             double dx = player.getX() - player.xOld;
             double dy = player.getY() - player.yOld;
             double dz = player.getZ() - player.zOld;
@@ -90,7 +99,9 @@ public class DungeonClient implements ClientModInitializer {
             else if (options.other().morePunishForVelocity && blocksPerTick > 0.7)
                 wfManager.punish(
                         PunishmentSource.Velocity, Math.min((blocksPerTick - 0.7) / 2.3, 1.0));
+            profiler.pop();
             // get location
+            profiler.push("location");
             double playerY = player.getY();
             if (options.other().lessPunishForAltitude && playerY > 200.0)
                 wfManager.punish(
@@ -98,9 +109,12 @@ public class DungeonClient implements ClientModInitializer {
             else if (!options.other().lessPunishForAltitude && playerY > 127.0)
                 wfManager.punish(
                         PunishmentSource.Altitude, Math.min(1.0, (playerY - 127.0) / 127.0));
-
+            profiler.pop();
             // send messages
+            profiler.push("commit");
             wfManager.commit();
+            profiler.pop();
         }
+        profiler.pop();
     }
 }
