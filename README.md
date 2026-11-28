@@ -2,6 +2,11 @@
 
 DG-LAB 4 integration for Minecraft.
 
+> [!IMPORTANT]
+> This is the **legacy 1.21.11 branch** and will no longer receive new updates or features.
+> 
+> For the latest version, switch to the master branch and use [ViaFabric](https://modrinth.com/mod/viafabric) to play on 1.21.11 servers.
+
 ## Usage
 
 Mod settings are located in **Options → Skin Customization → Dungeon**. Scan the QR code in the second tab, then activate your device in the third tab.

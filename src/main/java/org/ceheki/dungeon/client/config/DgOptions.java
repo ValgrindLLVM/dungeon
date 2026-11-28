@@ -16,8 +16,8 @@ public record DgOptions(
         if (cfg.exists()) {
             try {
                 return mapper.readValue(cfg, DgOptions.class);
-            } catch (JacksonException _) {
-                var _ = cfg.delete();
+            } catch (JacksonException _e) {
+                var _r = cfg.delete();
                 return new DgOptions(
                         new DgChannelOptions(), new DgChannelOptions(), new DgOtherOptions());
             }
@@ -31,7 +31,7 @@ public record DgOptions(
         String json = mapper.valueToTree(this).toPrettyString();
         try {
             Files.writeString(cfg.toPath(), json);
-        } catch (IOException _) {
+        } catch (IOException _e) {
         }
     }
 }

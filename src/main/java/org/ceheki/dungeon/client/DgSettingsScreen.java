@@ -82,43 +82,51 @@ public class DgSettingsScreen extends Screen {
 
     private static class GeneralSettingsTab extends ScrollableLayoutTab {
         public GeneralSettingsTab(Minecraft minecraft, int max_height) {
-            var grid = new GridLayout(0, 0).spacing(3);
-            // sorry
-            grid.addChild(new StringWidget(Component.empty(), minecraft.font), 0, 0);
-            int rows = 1;
-            grid.addChild(
-                    new StringWidget(
-                            Component.literal("Channel A").withStyle(ChatFormatting.UNDERLINE),
-                            minecraft.font),
-                    rows++,
-                    0,
-                    1,
-                    2,
-                    grid.newCellSettings().alignHorizontallyCenter());
-            DungeonClient.options.channelA().addToGridLayout(grid, rows);
-            rows += 1 + DgChannelOptions.ROWS_COUNT;
-            grid.addChild(
-                    new StringWidget(
-                            Component.literal("Channel B").withStyle(ChatFormatting.UNDERLINE),
-                            minecraft.font),
-                    rows++,
-                    0,
-                    1,
-                    2,
-                    grid.newCellSettings().alignHorizontallyCenter());
-            DungeonClient.options.channelB().addToGridLayout(grid, rows);
-            rows += 1 + DgChannelOptions.ROWS_COUNT;
-            grid.addChild(
-                    new StringWidget(
-                            Component.literal("Other options").withStyle(ChatFormatting.UNDERLINE),
-                            minecraft.font),
-                    rows++,
-                    0,
-                    1,
-                    2,
-                    grid.newCellSettings().alignHorizontallyCenter());
-            DungeonClient.options.other().addToGridLayout(grid, rows);
-            super(minecraft, grid, max_height);
+            super(
+                    minecraft,
+                    () -> {
+                        var grid = new GridLayout(0, 0).spacing(3);
+                        // sorry
+                        grid.addChild(new StringWidget(Component.empty(), minecraft.font), 0, 0);
+                        int rows = 1;
+                        grid.addChild(
+                                new StringWidget(
+                                        Component.literal("Channel A")
+                                                .withStyle(ChatFormatting.UNDERLINE),
+                                        minecraft.font),
+                                rows++,
+                                0,
+                                1,
+                                2,
+                                grid.newCellSettings().alignHorizontallyCenter());
+                        DungeonClient.options.channelA().addToGridLayout(grid, rows);
+                        rows += 1 + DgChannelOptions.ROWS_COUNT;
+                        grid.addChild(
+                                new StringWidget(
+                                        Component.literal("Channel B")
+                                                .withStyle(ChatFormatting.UNDERLINE),
+                                        minecraft.font),
+                                rows++,
+                                0,
+                                1,
+                                2,
+                                grid.newCellSettings().alignHorizontallyCenter());
+                        DungeonClient.options.channelB().addToGridLayout(grid, rows);
+                        rows += 1 + DgChannelOptions.ROWS_COUNT;
+                        grid.addChild(
+                                new StringWidget(
+                                        Component.literal("Other options")
+                                                .withStyle(ChatFormatting.UNDERLINE),
+                                        minecraft.font),
+                                rows++,
+                                0,
+                                1,
+                                2,
+                                grid.newCellSettings().alignHorizontallyCenter());
+                        DungeonClient.options.other().addToGridLayout(grid, rows);
+                        return grid;
+                    },
+                    max_height);
         }
 
         public void setMaxHeight(int maxHeight) {
@@ -203,7 +211,7 @@ public class DgSettingsScreen extends Screen {
                             Checkbox.builder(d.toComponent(), this.font)
                                     .selected(DungeonClient.enabledDevices.contains(slotId))
                                     .onValueChange(
-                                            (_, val) -> {
+                                            (_e, val) -> {
                                                 if (val) DungeonClient.enabledDevices.add(slotId);
                                                 else DungeonClient.enabledDevices.remove(slotId);
                                             })

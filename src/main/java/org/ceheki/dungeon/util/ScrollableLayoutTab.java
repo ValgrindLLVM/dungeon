@@ -1,6 +1,7 @@
 package org.ceheki.dungeon.util;
 
 import java.util.function.Consumer;
+import java.util.function.Supplier;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.ScrollableLayout;
@@ -15,8 +16,9 @@ import net.minecraft.network.chat.Component;
 public class ScrollableLayoutTab implements Tab {
     protected final ScrollableLayout layout;
 
-    public ScrollableLayoutTab(final Minecraft minecraft, final Layout layout, int max_height) {
-        this.layout = new ScrollableLayout(minecraft, layout, max_height);
+    public ScrollableLayoutTab(
+            final Minecraft minecraft, final Supplier<Layout> layout, int max_height) {
+        this.layout = new ScrollableLayout(minecraft, layout.get(), max_height);
     }
 
     @Override

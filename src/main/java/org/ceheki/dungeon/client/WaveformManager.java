@@ -14,7 +14,7 @@ public class WaveformManager implements RequestIdListener, DevicePatchListener {
     private final HashMap<String, DeviceStatus> _devicesStatus = new HashMap<>();
 
     private DeviceStatus getDeviceStatus(String slotId) {
-        return this._devicesStatus.computeIfAbsent(slotId, _ -> new DeviceStatus());
+        return this._devicesStatus.computeIfAbsent(slotId, _e -> new DeviceStatus());
     }
 
     @Override

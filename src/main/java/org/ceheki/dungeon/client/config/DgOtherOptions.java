@@ -19,7 +19,7 @@ public class DgOtherOptions {
                 CycleButton.onOffBuilder(this.morePunishForVelocity)
                         .create(
                                 Component.literal("Strict velocity punishment"),
-                                (_, v) -> this.morePunishForVelocity = v),
+                                (_e, v) -> this.morePunishForVelocity = v),
                 startRow,
                 0);
 
@@ -27,7 +27,7 @@ public class DgOtherOptions {
                 CycleButton.onOffBuilder(this.fasterEnvironmentPunish)
                         .create(
                                 Component.literal("Faster environment punish"),
-                                (_, v) -> this.fasterEnvironmentPunish = v),
+                                (_e, v) -> this.fasterEnvironmentPunish = v),
                 startRow,
                 1);
 
@@ -35,7 +35,7 @@ public class DgOtherOptions {
                 CycleButton.onOffBuilder(this.lessPunishForAltitude)
                         .create(
                                 Component.literal("Allow higher altitude"),
-                                (_, v) -> this.lessPunishForAltitude = v),
+                                (_e, v) -> this.lessPunishForAltitude = v),
                 startRow + 1,
                 0);
 
@@ -45,7 +45,7 @@ public class DgOtherOptions {
                         .withValues(5, 10, 20)
                         .create(
                                 Component.literal("Update interval"),
-                                (_, v) -> this.updateInterval = v),
+                                (_e, v) -> this.updateInterval = v),
                 startRow + 1,
                 1);
     }
