@@ -41,13 +41,21 @@ public class WaveformManager implements RequestIdListener, DevicePatchListener {
     public void commit() {
         for (var pair : this._devicesStatus.entrySet()) {
             var dev = pair.getValue();
-            if (dev.pendingIntensityMessage != null) {
-                DungeonClient.sendMessage(dev.pendingIntensityMessage);
-                dev.pendingIntensityMessage = null;
+            if (dev.pendingIntensityMessage_A != null) {
+                DungeonClient.sendMessage(dev.pendingIntensityMessage_A);
+                dev.pendingIntensityMessage_A = null;
             }
-            if (dev.pendingWaveformMessage != null) {
-                DungeonClient.sendMessage(dev.pendingWaveformMessage);
-                dev.pendingWaveformMessage = null;
+            if (dev.pendingIntensityMessage_B != null) {
+                DungeonClient.sendMessage(dev.pendingIntensityMessage_B);
+                dev.pendingIntensityMessage_B = null;
+            }
+            if (dev.pendingWaveformMessage_A != null) {
+                DungeonClient.sendMessage(dev.pendingWaveformMessage_A);
+                dev.pendingWaveformMessage_A = null;
+            }
+            if (dev.pendingWaveformMessage_B != null) {
+                DungeonClient.sendMessage(dev.pendingWaveformMessage_B);
+                dev.pendingWaveformMessage_B = null;
             }
         }
     }
@@ -185,13 +193,14 @@ public class WaveformManager implements RequestIdListener, DevicePatchListener {
             devStatus.pendingIntensityChangeReqId_A = op.reqId;
             devStatus.requestedNewIntensity_A = -1.0;
             devStatus.lastSetIntensity_A = intensity;
+            devStatus.pendingIntensityMessage_A = op;
         } else {
             devStatus.pendingIntensityData_B = true;
             devStatus.pendingIntensityChangeReqId_B = op.reqId;
             devStatus.requestedNewIntensity_B = -1.0;
             devStatus.lastSetIntensity_B = intensity;
+            devStatus.pendingIntensityMessage_B = op;
         }
-        devStatus.pendingIntensityMessage = op;
         //        DungeonClient.sendMessage(op);
     }
 
@@ -221,11 +230,12 @@ public class WaveformManager implements RequestIdListener, DevicePatchListener {
             if (channel == 0) {
                 dev.activePulseReqId_A = op.reqId;
                 dev.lastPunish_A = source;
+                dev.pendingWaveformMessage_A = op;
             } else {
                 dev.activePulseReqId_B = op.reqId;
                 dev.lastPunish_B = source;
+                dev.pendingWaveformMessage_B = op;
             }
-            dev.pendingWaveformMessage = op;
             //            DungeonClient.sendMessage(op);
             return op.reqId;
         }
@@ -248,8 +258,10 @@ public class WaveformManager implements RequestIdListener, DevicePatchListener {
         public double lastSetIntensity_A = -1.0;
         public double lastSetIntensity_B = -1.0;
 
-        public AbstractMessage pendingIntensityMessage = null;
-        public AbstractMessage pendingWaveformMessage = null;
+        public AbstractMessage pendingIntensityMessage_A = null;
+        public AbstractMessage pendingIntensityMessage_B = null;
+        public AbstractMessage pendingWaveformMessage_A = null;
+        public AbstractMessage pendingWaveformMessage_B = null;
 
         public boolean canChangeIntensity(int channel) {
             if (channel == 0) {
