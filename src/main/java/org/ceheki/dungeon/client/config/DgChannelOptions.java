@@ -15,7 +15,6 @@ public final class DgChannelOptions {
     public DgRange damageRange;
     public DgRange environmentRange;
     public DgRange altitudeRange = new DgRange();
-    public Integer noPunishmentIntensity = 0;
 
     public DgRange getRange(PunishmentSource source) {
         return switch (source) {
@@ -55,7 +54,6 @@ public final class DgChannelOptions {
                 Component.literal("Environment range"), layout, startRow + 4);
         this.altitudeRange.addToGridLayout(
                 Component.literal("Altitude range"), layout, startRow + 5);
-        layout.addChild(new IdleSlider(this), startRow + 6, 0, 1, 2);
     }
 
     private static final class HBSlider extends AbstractSliderButton {
@@ -83,40 +81,6 @@ public final class DgChannelOptions {
         @Override
         protected void applyValue() {
             options.heartbeatStart = (int) Math.round(this.value * 20.0);
-        }
-    }
-
-    private static final class IdleSlider extends AbstractSliderButton {
-        private final DgChannelOptions options;
-
-        public IdleSlider(DgChannelOptions options) {
-            super(
-                    0,
-                    0,
-                    303,
-                    20,
-                    Component.literal("yo"),
-                    options.noPunishmentIntensity == -1
-                            ? 0.0
-                            : (double) (options.noPunishmentIntensity) / 100.0 + 0.001);
-            this.options = options;
-            this.updateMessage();
-        }
-
-        @Override
-        protected void updateMessage() {
-            if (options.noPunishmentIntensity != -1)
-                this.setMessage(
-                        Component.literal(
-                                String.format(
-                                        "Intensity on idle: %d%%", options.noPunishmentIntensity)));
-            else this.setMessage(Component.literal("Intensity on idle: (disabled)"));
-        }
-
-        @Override
-        protected void applyValue() {
-            if (this.value == 0) options.noPunishmentIntensity = -1;
-            else options.noPunishmentIntensity = (int) Math.round(this.value * 100.0);
         }
     }
 
