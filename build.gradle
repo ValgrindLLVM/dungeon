@@ -1,5 +1,5 @@
 plugins {
-	id 'net.fabricmc.fabric-loom' version '1.16.1'
+	id 'net.fabricmc.fabric-loom-remap' version '1.19-SNAPSHOT'
 	id 'maven-publish'
 	id "com.diffplug.spotless" version "8.12.0"
 }
@@ -22,7 +22,8 @@ repositories {
 dependencies {
 	// To change the versions see the gradle.properties file
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
-	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	mappings loom.officialMojangMappings()
+	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
 
 	implementation include("tools.jackson.core:jackson-core:3.3.0")
 	implementation include("tools.jackson.core:jackson-databind:3.3.0")

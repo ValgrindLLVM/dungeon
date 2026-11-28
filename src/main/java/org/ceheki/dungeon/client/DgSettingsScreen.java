@@ -6,8 +6,8 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.components.*;
 import net.minecraft.client.gui.components.tabs.GridLayoutTab;
-import net.minecraft.client.gui.components.tabs.MenuTabBar;
 import net.minecraft.client.gui.components.tabs.TabManager;
+import net.minecraft.client.gui.components.tabs.TabNavigationBar;
 import net.minecraft.client.gui.layouts.GridLayout;
 import net.minecraft.client.gui.layouts.HeaderAndFooterLayout;
 import net.minecraft.client.gui.layouts.LinearLayout;
@@ -25,7 +25,7 @@ public class DgSettingsScreen extends Screen {
 
     private final TabManager tabManager =
             new TabManager(this::addRenderableWidget, this::removeWidget);
-    private MenuTabBar tabNavigationBar;
+    private TabNavigationBar tabNavigationBar;
 
     public DgSettingsScreen(Screen previous_screen) {
         super(Component.literal("DG-Lab Settings"));
@@ -39,10 +39,8 @@ public class DgSettingsScreen extends Screen {
         this.layout = new HeaderAndFooterLayout(this);
         var generalSettingsTab = new DgSettingsScreen.GeneralSettingsTab(this.minecraft, 1);
         this.tabNavigationBar =
-                MenuTabBar.builder(this.tabManager, this.width)
-                        .addTab(Component.literal("Gameplay"), generalSettingsTab)
-                        .addTab(Component.literal("Server"), new ConnectionTab(this))
-                        .addTab(Component.literal("Devices"), new DevicesTab(this))
+                TabNavigationBar.builder(this.tabManager, this.width)
+                        .addTabs(generalSettingsTab, new ConnectionTab(this), new DevicesTab(this))
                         .build();
         this.addRenderableWidget(this.tabNavigationBar);
         LinearLayout footer = this.layout.addToFooter(LinearLayout.horizontal());
@@ -57,7 +55,7 @@ public class DgSettingsScreen extends Screen {
                 });
         this.tabNavigationBar.selectTab(0, false);
 
-        this.tabNavigationBar.arrangeElements(this.width);
+        this.tabNavigationBar.arrangeElements();
         int tabAreaTop = this.tabNavigationBar.getRectangle().bottom();
         ScreenRectangle tabArea =
                 new ScreenRectangle(
@@ -127,6 +125,11 @@ public class DgSettingsScreen extends Screen {
             this.layout.setMaxHeight(maxHeight);
             this.layout.arrangeElements();
         }
+
+        @Override
+        public Component getTabTitle() {
+            return Component.literal("Gameplay");
+        }
     }
 
     private static class ConnectionTab extends GridLayoutTab {
@@ -148,6 +151,7 @@ public class DgSettingsScreen extends Screen {
         }
 
         public ConnectionTab(DgSettingsScreen dg) {
+            super(Component.literal("Server"));
             var helper = this.layout.spacing(8).createRowHelper(1);
             helper.addChild(new StringWidget(Component.literal("Server IP:"), dg.minecraft.font));
 
@@ -155,7 +159,7 @@ public class DgSettingsScreen extends Screen {
                     Optional.ofNullable(DungeonClient.options.other().initialServerIp)
                             .orElse("127.0.0.1");
 
-            this.ipEdit = new EditBox(dg.minecraft.font, Component.empty());
+            this.ipEdit = new EditBox(dg.minecraft.font, 100, 22, Component.empty());
             this.ipEdit.setValue(ipAddr);
             var applyButton =
                     Button.builder(Component.literal("Apply"), this::applyIpAddressValue).build();
@@ -184,12 +188,12 @@ public class DgSettingsScreen extends Screen {
         private final Font font;
 
         public DevicesTab(DgSettingsScreen dg) {
+            super(Component.literal("Devices"));
             this.font = dg.getFont();
             updateSlots();
         }
 
         private void updateSlots() {
-            this.layout.removeChildren();
             var helper = this.layout.createRowHelper(1);
 
             if (DungeonClient.isConnected()) {

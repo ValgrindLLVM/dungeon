@@ -8,7 +8,7 @@ import com.google.zxing.qrcode.QRCodeWriter;
 import com.google.zxing.qrcode.decoder.ErrorCorrectionLevel;
 import java.util.HashMap;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.toasts.SystemToast;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
@@ -47,20 +47,7 @@ public class QRCodeWidget extends AbstractWidget {
     }
 
     @Override
-    public void onClick(MouseButtonEvent event, boolean doubleClick) {
-        if (this.clipboardContent == null) return;
-        var client = Minecraft.getInstance();
-        var kb = client.keyboardHandler;
-        kb.setClipboard(this.clipboardContent);
-        SystemToast.add(
-                client.gui.toastManager(),
-                SystemToast.SystemToastId.NARRATOR_TOGGLE,
-                Component.literal("Content copied to clipboard"),
-                Component.literal("You can now paste it to DG-Lab 4"));
-    }
-
-    @Override
-    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
+    protected void renderWidget(GuiGraphics graphics, int i, int j, float f) {
         var profiler = Profiler.get();
         profiler.push("qrcode");
 
@@ -85,6 +72,19 @@ public class QRCodeWidget extends AbstractWidget {
         }
 
         profiler.pop();
+    }
+
+    @Override
+    public void onClick(MouseButtonEvent event, boolean doubleClick) {
+        if (this.clipboardContent == null) return;
+        var client = Minecraft.getInstance();
+        var kb = client.keyboardHandler;
+        kb.setClipboard(this.clipboardContent);
+        SystemToast.add(
+                client.getToastManager(),
+                SystemToast.SystemToastId.NARRATOR_TOGGLE,
+                Component.literal("Content copied to clipboard"),
+                Component.literal("You can now paste it to DG-Lab 4"));
     }
 
     @Override

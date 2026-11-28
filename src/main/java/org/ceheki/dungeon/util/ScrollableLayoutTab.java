@@ -8,6 +8,7 @@ import net.minecraft.client.gui.components.tabs.Tab;
 import net.minecraft.client.gui.layouts.FrameLayout;
 import net.minecraft.client.gui.layouts.Layout;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
+import net.minecraft.network.chat.Component;
 
 // Stolen from https://mcsrc.dev/2/26.4-pre-1/net/minecraft/client/gui/components/tabs/GridLayoutTab
 // AKA net/minecraft/client/gui/components/tabs/GridLayoutTab class
@@ -30,7 +31,12 @@ public class ScrollableLayoutTab implements Tab {
     }
 
     @Override
-    public Layout getLayout() {
-        return this.layout;
+    public Component getTabTitle() {
+        return Component.empty();
+    }
+
+    @Override
+    public Component getTabExtraNarration() {
+        return Component.empty();
     }
 }
