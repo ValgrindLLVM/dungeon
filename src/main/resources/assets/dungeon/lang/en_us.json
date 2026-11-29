@@ -1,0 +1,36 @@
+{
+  "dungeon.settings.tab.gameplay": "Gameplay",
+  "dungeon.settings.tab.server": "Server",
+  "dungeon.settings.tab.devices": "Devices",
+
+  "dungeon.settings.server.ip": "Server IP:",
+  "dungeon.settings.server.ip.apply": "Apply",
+
+  "dungeon.settings.devices.waiting": "Waiting for connection",
+
+  "dungeon.settings.channel.a": "Channel A intensity range",
+  "dungeon.settings.channel.b": "Channel B intensity range",
+  "dungeon.settings.channel.other": "Other options",
+
+  "dungeon.settings.heartbeat": "Heartbeat: %1$s hearts",
+  "dungeon.settings.heartbeat.disabled": "Heartbeat: (disabled)",
+  "dungeon.settings.heartbeat.tooltip": "Activates when player's health lower than this value",
+
+  "dungeon.settings.range.min": "Min. ",
+  "dungeon.settings.range.max": "Max. ",
+
+  "dungeon.settings.range.heartbeat": "Heartbeat",
+  "dungeon.settings.range.velocity": "Velocity",
+  "dungeon.settings.range.damage": "Damage",
+  "dungeon.settings.range.environment": "Environment",
+  "dungeon.settings.range.height": "Height",
+
+  "dungeon.settings.other.morePunishForVelocity": "Strict velocity punishment",
+  "dungeon.settings.other.fasterEnvironmentPunish": "Faster environment punish",
+  "dungeon.settings.other.lessPunishForAltitude": "Allow higher altitude",
+  "dungeon.settings.other.updateInterval": "Update interval",
+  "dungeon.settings.other.updateInterval.value": "%1$s ticks",
+
+  "dungeon.settings.other.morePunishForVelocity.tooltip": "Apply punishment for lower velocity and grow intensity faster",
+  "dungeon.settings.other.lessPunishForAltitude.tooltip": "When this option ON, punishment will start from y=200 instead of y=127"
+}

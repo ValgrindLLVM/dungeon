@@ -1,6 +1,7 @@
 package org.ceheki.dungeon.client.config;
 
 import net.minecraft.client.gui.components.CycleButton;
+import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.layouts.GridLayout;
 import net.minecraft.network.chat.Component;
 
@@ -17,8 +18,14 @@ public class DgOtherOptions {
     public void addToGridLayout(GridLayout layout, int startRow) {
         layout.addChild(
                 CycleButton.onOffBuilder(this.morePunishForVelocity)
+                        .withTooltip(
+                                v ->
+                                        Tooltip.create(
+                                                Component.translatable(
+                                                        "dungeon.settings.other.morePunishForVelocity.tooltip")))
                         .create(
-                                Component.literal("Strict velocity punishment"),
+                                Component.translatable(
+                                        "dungeon.settings.other.morePunishForVelocity"),
                                 (_, v) -> this.morePunishForVelocity = v),
                 startRow,
                 0);
@@ -26,25 +33,35 @@ public class DgOtherOptions {
         layout.addChild(
                 CycleButton.onOffBuilder(this.fasterEnvironmentPunish)
                         .create(
-                                Component.literal("Faster environment punish"),
+                                Component.translatable(
+                                        "dungeon.settings.other.fasterEnvironmentPunish"),
                                 (_, v) -> this.fasterEnvironmentPunish = v),
                 startRow,
                 1);
 
         layout.addChild(
                 CycleButton.onOffBuilder(this.lessPunishForAltitude)
+                        .withTooltip(
+                                v ->
+                                        Tooltip.create(
+                                                Component.translatable(
+                                                        "dungeon.settings.other.lessPunishForAltitude.tooltip")))
                         .create(
-                                Component.literal("Allow higher altitude"),
+                                Component.translatable(
+                                        "dungeon.settings.other.lessPunishForAltitude"),
                                 (_, v) -> this.lessPunishForAltitude = v),
                 startRow + 1,
                 0);
 
         layout.addChild(
                 CycleButton.<Integer>builder(
-                                v -> Component.literal(v + " ticks"), this.updateInterval)
+                                v ->
+                                        Component.translatable(
+                                                "dungeon.settings.other.updateInterval.value", v),
+                                this.updateInterval)
                         .withValues(5, 10, 20)
                         .create(
-                                Component.literal("Update interval"),
+                                Component.translatable("dungeon.settings.other.updateInterval"),
                                 (_, v) -> this.updateInterval = v),
                 startRow + 1,
                 1);

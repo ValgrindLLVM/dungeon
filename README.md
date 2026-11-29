@@ -13,6 +13,29 @@ Mod settings are located in **Options → Skin Customization → Dungeon**. Scan
 
 This mod is client-side. However, some servers (such as Hypixel) hide damage sources, so related features may not work.
 
+## BUGS
+
+On pre-release versions and snapshots, you may need to override the mod's `minecraft` dependency. Add the following content to `<MINECRAFT INSTANCE FOLDER>/.minecraft/config/fabric_loader_dependencies.json`:
+```json
+{
+  "version": 1,
+  "overrides": {
+    "dungeon": {
+      "-depends": {
+        "minecraft": ""
+      }
+    },
+    "fabric-api": {
+      "-depends": {
+        "minecraft": ""
+      }
+    }
+  }
+}
+```
+
+Fabric API is optional, but translations may not work without it.
+
 ## Version support
 
 This mod targets the latest Minecraft version starting with 26.4. Since 26.4 has not been released yet, the mod currently targets its latest pre-release.

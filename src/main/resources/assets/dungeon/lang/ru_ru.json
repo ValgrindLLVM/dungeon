@@ -1,0 +1,36 @@
+{
+  "dungeon.settings.tab.gameplay": "Игра",
+  "dungeon.settings.tab.server": "Сервер",
+  "dungeon.settings.tab.devices": "Устройства",
+
+  "dungeon.settings.server.ip": "IP адрес:",
+  "dungeon.settings.server.ip.apply": "Применить",
+
+  "dungeon.settings.devices.waiting": "Ожидаем подключения",
+
+  "dungeon.settings.channel.a": "Интенсивность в Канале A",
+  "dungeon.settings.channel.b": "Интенсивность в Канале B",
+  "dungeon.settings.channel.other": "Другие настройки",
+
+  "dungeon.settings.heartbeat": "Сердцебиение: %1$s HP",
+  "dungeon.settings.heartbeat.disabled": "Сердцебиение: (выключенно)",
+  "dungeon.settings.heartbeat.tooltip": "Включается когда здоровье игрока ниже этого значения",
+
+  "dungeon.settings.range.min": "Мин. ",
+  "dungeon.settings.range.max": "Макс. ",
+
+  "dungeon.settings.range.heartbeat": "Сердцебиение",
+  "dungeon.settings.range.velocity": "Скорость",
+  "dungeon.settings.range.damage": "Урон",
+  "dungeon.settings.range.environment": "Среда",
+  "dungeon.settings.range.height": "Высота",
+
+  "dungeon.settings.other.morePunishForVelocity": "Строже наказывать за скорость",
+  "dungeon.settings.other.fasterEnvironmentPunish": "Быстрее повышать интенсивность в среде",
+  "dungeon.settings.other.lessPunishForAltitude": "Разрешить большую высоту",
+  "dungeon.settings.other.updateInterval": "Интервал обновления",
+  "dungeon.settings.other.updateInterval.value": "%1$s тиков",
+
+  "dungeon.settings.other.morePunishForVelocity.tooltip": "Наказание начинается на меньшей скорости и растёт быстрее",
+  "dungeon.settings.other.lessPunishForAltitude.tooltip": "Когда эта опция включена, наказание начинается на y=200 вместо y=127"
+}

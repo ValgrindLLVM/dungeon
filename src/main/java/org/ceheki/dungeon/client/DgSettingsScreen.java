@@ -40,9 +40,15 @@ public class DgSettingsScreen extends Screen {
         var generalSettingsTab = new DgSettingsScreen.GeneralSettingsTab(this.minecraft, 1);
         this.tabNavigationBar =
                 MenuTabBar.builder(this.tabManager, this.width)
-                        .addTab(Component.literal("Gameplay"), generalSettingsTab)
-                        .addTab(Component.literal("Server"), new ConnectionTab(this))
-                        .addTab(Component.literal("Devices"), new DevicesTab(this))
+                        .addTab(
+                                Component.translatable("dungeon.settings.tab.gameplay"),
+                                generalSettingsTab)
+                        .addTab(
+                                Component.translatable("dungeon.settings.tab.server"),
+                                new ConnectionTab(this))
+                        .addTab(
+                                Component.translatable("dungeon.settings.tab.devices"),
+                                new DevicesTab(this))
                         .build();
         this.addRenderableWidget(this.tabNavigationBar);
         LinearLayout footer = this.layout.addToFooter(LinearLayout.horizontal());
@@ -90,7 +96,8 @@ public class DgSettingsScreen extends Screen {
             int rows = 1;
             grid.addChild(
                     new StringWidget(
-                            Component.literal("Channel A").withStyle(ChatFormatting.UNDERLINE),
+                            Component.translatable("dungeon.settings.channel.a")
+                                    .withStyle(ChatFormatting.UNDERLINE),
                             minecraft.font),
                     rows++,
                     0,
@@ -101,7 +108,8 @@ public class DgSettingsScreen extends Screen {
             rows += 1 + DgChannelOptions.ROWS_COUNT;
             grid.addChild(
                     new StringWidget(
-                            Component.literal("Channel B").withStyle(ChatFormatting.UNDERLINE),
+                            Component.translatable("dungeon.settings.channel.b")
+                                    .withStyle(ChatFormatting.UNDERLINE),
                             minecraft.font),
                     rows++,
                     0,
@@ -112,7 +120,8 @@ public class DgSettingsScreen extends Screen {
             rows += 1 + DgChannelOptions.ROWS_COUNT;
             grid.addChild(
                     new StringWidget(
-                            Component.literal("Other options").withStyle(ChatFormatting.UNDERLINE),
+                            Component.translatable("dungeon.settings.channel.other")
+                                    .withStyle(ChatFormatting.UNDERLINE),
                             minecraft.font),
                     rows++,
                     0,
@@ -149,7 +158,10 @@ public class DgSettingsScreen extends Screen {
 
         public ConnectionTab(DgSettingsScreen dg) {
             var helper = this.layout.spacing(8).createRowHelper(1);
-            helper.addChild(new StringWidget(Component.literal("Server IP:"), dg.minecraft.font));
+            helper.addChild(
+                    new StringWidget(
+                            Component.translatable("dungeon.settings.server.ip"),
+                            dg.minecraft.font));
 
             var ipAddr =
                     Optional.ofNullable(DungeonClient.options.other().initialServerIp)
@@ -158,7 +170,10 @@ public class DgSettingsScreen extends Screen {
             this.ipEdit = new EditBox(dg.minecraft.font, Component.empty());
             this.ipEdit.setValue(ipAddr);
             var applyButton =
-                    Button.builder(Component.literal("Apply"), this::applyIpAddressValue).build();
+                    Button.builder(
+                                    Component.translatable("dungeon.settings.server.ip.apply"),
+                                    this::applyIpAddressValue)
+                            .build();
             var ipLayout = LinearLayout.horizontal().spacing(3);
             ipLayout.addChild(this.ipEdit);
             ipLayout.addChild(applyButton);
@@ -209,7 +224,8 @@ public class DgSettingsScreen extends Screen {
             } else {
                 helper.addChild(
                         new LoadingDotsWidget(
-                                this.font, Component.literal("Waiting for connection...")),
+                                this.font,
+                                Component.translatable("dungeon.settings.devices.waiting")),
                         helper.newCellSettings().alignHorizontallyCenter());
             }
         }

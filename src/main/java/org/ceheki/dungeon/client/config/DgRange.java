@@ -37,7 +37,8 @@ public class DgRange {
         public Component baseComponent;
 
         public static Component makeComponent(boolean isMin, Component base, double value) {
-            return Component.literal(isMin ? "Min. " : "Max ")
+            return Component.translatable(
+                            isMin ? "dungeon.settings.range.min" : "dungeon.settings.range.max")
                     .append(base)
                     .append(String.format(" %d%%", (int) (value * 100)));
         }

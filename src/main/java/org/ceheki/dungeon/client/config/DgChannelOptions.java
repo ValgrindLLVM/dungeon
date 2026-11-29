@@ -2,6 +2,7 @@ package org.ceheki.dungeon.client.config;
 
 import java.util.Objects;
 import net.minecraft.client.gui.components.AbstractSliderButton;
+import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.layouts.GridLayout;
 import net.minecraft.network.chat.Component;
 import org.ceheki.dungeon.client.PunishmentSource;
@@ -46,36 +47,37 @@ public final class DgChannelOptions {
     public void addToGridLayout(GridLayout layout, int startRow) {
         layout.addChild(new HBSlider(this), startRow, 0, 1, 2);
         this.heartbeatRange.addToGridLayout(
-                Component.literal("Heartbeat range"), layout, startRow + 1);
+                Component.translatable("dungeon.settings.range.heartbeat"), layout, startRow + 1);
         this.velocityRange.addToGridLayout(
-                Component.literal("Velocity range"), layout, startRow + 2);
-        this.damageRange.addToGridLayout(Component.literal("Damage range"), layout, startRow + 3);
+                Component.translatable("dungeon.settings.range.velocity"), layout, startRow + 2);
+        this.damageRange.addToGridLayout(
+                Component.translatable("dungeon.settings.range.damage"), layout, startRow + 3);
         this.environmentRange.addToGridLayout(
-                Component.literal("Environment range"), layout, startRow + 4);
+                Component.translatable("dungeon.settings.range.environment"), layout, startRow + 4);
         this.altitudeRange.addToGridLayout(
-                Component.literal("Altitude range"), layout, startRow + 5);
+                Component.translatable("dungeon.settings.range.height"), layout, startRow + 5);
     }
 
     private static final class HBSlider extends AbstractSliderButton {
         private final DgChannelOptions options;
 
+        private static Component getMessage(Integer heartbeatStart) {
+            return heartbeatStart == 0
+                    ? Component.translatable("dungeon.settings.heartbeat.disabled")
+                    : Component.translatable(
+                            "dungeon.settings.heartbeat", heartbeatStart.toString());
+        }
+
         public HBSlider(DgChannelOptions options) {
-            super(
-                    0,
-                    0,
-                    303,
-                    20,
-                    Component.literal(
-                            String.format("Heartbeat: %d hearts", options.heartbeatStart)),
-                    options.heartbeatStart / 20.0);
+            super(0, 0, 303, 20, getMessage(options.heartbeatStart), options.heartbeatStart / 20.0);
             this.options = options;
+            this.setTooltip(
+                    Tooltip.create(Component.translatable("dungeon.settings.heartbeat.tooltip")));
         }
 
         @Override
         protected void updateMessage() {
-            this.setMessage(
-                    Component.literal(
-                            String.format("Heartbeat: %d hearts", options.heartbeatStart)));
+            this.setMessage(getMessage(options.heartbeatStart));
         }
 
         @Override
