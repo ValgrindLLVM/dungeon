@@ -4,6 +4,8 @@ DG-LAB 4 integration for Minecraft.
 
 ## Usage
 
+This mod depends on [Fabirc API](https://modrinth.com/mod/fabric-api).
+
 Mod settings are located in **Options → Skin Customization → Dungeon**. Scan the QR code in the second tab, then activate your device in the third tab.
 
 > [!NOTE]
@@ -15,32 +17,13 @@ This mod is client-side. However, some servers (such as Hypixel) hide damage sou
 
 ## BUGS
 
-On pre-release versions and snapshots, you may need to override the mod's `minecraft` dependency. Add the following content to `<MINECRAFT INSTANCE FOLDER>/.minecraft/config/fabric_loader_dependencies.json`:
-```json
-{
-  "version": 1,
-  "overrides": {
-    "dungeon": {
-      "-depends": {
-        "minecraft": ""
-      }
-    },
-    "fabric-api": {
-      "-depends": {
-        "minecraft": ""
-      }
-    }
-  }
-}
-```
-
 Fabric API is optional, but translations may not work without it.
 
 ## Version support
 
-This mod targets the latest Minecraft version starting with 26.4. Since 26.4 has not been released yet, the mod currently targets its latest pre-release.
+This mod targets the latest Minecraft version starting with 26.4.
 
-I will continue supporting **1.21.11** for a while (see the `legacy-1.21.11` branch). However, I recommend using [ViaFabric](https://modrinth.com/mod/viafabric) to play on older servers. Support for 1.21.11 is planned to end with the release of 26.4.
+There one version for 1.21.11, but recommend using [ViaFabric](https://modrinth.com/mod/viafabric) to play on older servers.
 
 ## AI usage
 
